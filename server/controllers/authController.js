@@ -77,4 +77,36 @@ const getUsers = async (req, res) => {
     }
 }
 
-module.exports = { register, login, refresh, getUsers };
+const addUser = async (req, res) => {
+    const { name, email, age } = req.body;
+    try {
+        const newUser = new User({ name, email, age });
+        await newUser.save();
+        res.json({ message: "User added successfully", user: newUser });
+    } catch (error) {
+        res.status(500).json({ message: "Error adding user" });
+    }
+}
+
+const editUser = async (req, res) => {
+    const { id } = req.params;
+    const { name, email, age } = req.body;
+    try {
+        const updatedUser = await User.findByIdAndUpdate(id, { name, email, age }, { new: true });
+        res.json({ message: "User updated successfully", user: updatedUser });
+    } catch (error) {
+        res.status(500).json({ message: "Error updating user" });
+    }
+}
+
+const deleteUser = async (req, res) => {
+    const { id } = req.params;
+    try {
+        await User.findByIdAndDelete(id);
+        res.json({ message: "User deleted successfully" });
+    } catch (error) {
+        res.status(500).json({ message: "Error deleting user" });
+    }
+}
+
+module.exports = { register, login, refresh, getUsers, addUser, editUser, deleteUser };

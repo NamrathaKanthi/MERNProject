@@ -1,5 +1,5 @@
 
-import React, {useState} from "react";
+import {useState} from "react";
 import "./signup.scss";
 import Container from "react-bootstrap/esm/Container";
 //import axios from "axios";

@@ -1,0 +1,17 @@
+/* App.css */
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Centers vertically within the viewport */
+  /* Add a background color or border to visualize the container */
+  background-color: lightblue; 
+}
+
+.centered-div {
+  /* Optional: styling for the centered div itself */
+  padding: 20px;
+  background-color: white;
+  border: 1px solid black;
+  height: auto;
+}
